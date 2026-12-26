@@ -1,0 +1,7 @@
+# Development-only files are excluded from release archives built by
+# `git archive` in the release workflow.
+/.github export-ignore
+/tests export-ignore
+/phpunit.xml.dist export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
