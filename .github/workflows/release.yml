@@ -1,0 +1,59 @@
+# 每次推送 v* 标签时自动打包并发布 Release：
+# 检出 → PHP 语法检查 → git archive 打 zip（应用 .gitattributes 的
+# export-ignore，只保留扩展运行所需文件）→ 创建 GitHub Release。
+#
+# 注意：GitHub Actions 只在 GitHub 上运行；Gitee 侧可通过 Gitee Go
+# 导入兼容 GitHub Actions 语法的 workflow。
+
+name: Package release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build package and publish release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Lint PHP files
+        run: find src migrations tests -name '*.php' -print0 | xargs -0 -n1 -P4 php -l
+
+      - name: Package extension
+        id: package
+        run: |
+          name="directory-bot"
+          version="${GITHUB_REF_NAME#v}"
+          archive="${name}-${version}.zip"
+          git archive --format=zip --prefix="${name}/" --output="$archive" "$GITHUB_REF_NAME"
+          unzip -l "$archive" | tail -n 5
+          echo "artifact=$archive" >> "$GITHUB_OUTPUT"
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Directory Bot ${{ github.ref_name }}
+          files: ${{ steps.package.outputs.artifact }}
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: true

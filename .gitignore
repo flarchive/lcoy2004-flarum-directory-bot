@@ -1,0 +1,16 @@
+# Composer dependencies are installed by the site that requires this
+# extension, never shipped with it.
+/vendor/
+composer.lock
+
+# Test / PHPUnit caches
+/.phpunit.cache/
+.phpunit.result.cache
+
+# Editor / OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*~
