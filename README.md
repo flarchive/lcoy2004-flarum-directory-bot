@@ -2,13 +2,13 @@
 
 > **Read-only archive of released versions of lcoy/directory-bot.** Not for installation: use [Packagist](https://packagist.org/packages/lcoy/directory-bot) or the [upstream repository](https://github.com/Lcoy2004/Flarum-directory-bot).
 
-**1** versions archived · Latest: [`v1.0.0`](https://github.com/flarchive/lcoy2004-flarum-directory-bot/tree/archive/v1.0.0) · License: `MIT` · Flarum: `^2.0.0`
+**0** versions archived · Latest: [`v1.0.1`](https://github.com/flarchive/lcoy2004-flarum-directory-bot/tree/archive/v1.0.1) · License: `MIT` · Flarum: `^2.0.0`
 
 ## Archived Versions
 
 | Version | Released | Flarum | Source |
 |---|---|---|---|
-| `v1.0.0` | 2026-12-26 | `^2.0.0` | [Browse](https://github.com/flarchive/lcoy2004-flarum-directory-bot/tree/archive/v1.0.0) |
+| — | — | — | — |
 
 Catalog entry: [packages/lcoy2004-flarum-directory-bot.json](https://github.com/flarchive/archive-index/blob/main/packages/lcoy2004-flarum-directory-bot.json)
 
